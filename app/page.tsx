@@ -16,7 +16,7 @@ import { CalendarProvocationsPanel, MapRepresentationInquiry } from "./master-in
 
 import { CommunityCalendar } from "./community-calendar";
 
-type View = "nature" | "rights" | "home" | "teach" | "maps" | "plan" | "issues" | "action" | "outdoors" | "library";
+type View = "nature" | "rights" | "home" | "teach" | "maps" | "plan" | "issues" | "action" | "outdoors" | "library" | "youth";
 type Tone = "leaf" | "sun" | "sky" | "berry" | "coral" | "sand";
 type GradeBand = "K–2" | "3–5" | "6–7";
 type GradeSelection = "ALL" | GradeBand;
@@ -1760,10 +1760,11 @@ export default function Home() {
 
   const go = (next: View) => {
     setView(next);
-    if (next === "teach") window.history.replaceState(null, "", "#lessons");
+    if (next === "youth") window.history.replaceState(null, "", "#youth-voices");
+    else if (next === "teach") window.history.replaceState(null, "", "#lessons");
     else if (next === "nature") window.history.replaceState(null, "", "#nature-today");
     else if (next === "rights") window.history.replaceState(null, "", "#rights");
-    else if (["#rights", "#nature-today", "#school-staff", "#lessons"].includes(window.location.hash)) window.history.replaceState(null, "", window.location.pathname);
+    else if (["#rights", "#nature-today", "#school-staff", "#lessons", "#youth-voices"].includes(window.location.hash)) window.history.replaceState(null, "", window.location.pathname);
     setSelectedLessonId(null);
     setLessonOverview(false);
     setRouteSteps([]);
@@ -1790,7 +1791,7 @@ export default function Home() {
     return () => window.removeEventListener("hashchange", openSchoolStaff);
   }, []);
   useEffect(() => {
-    const fromHash = () => { if (!window.location.hash) { setView("home"); setSelectedLessonId(null); } else if (window.location.hash === "#lessons") { setView("teach"); setSelectedLessonId(null); } else if (window.location.hash === "#nature-today") { setView("nature"); setSelectedLessonId(null); } else if (window.location.hash === "#rights") { setView("rights"); setSelectedLessonId(null); } else if (window.location.hash === "#community-calendar") { setView("plan"); setSelectedLessonId(null); } else if (window.location.hash === "#action") { go("action"); } else if (window.location.hash.startsWith("#lesson/")) { const id = window.location.hash.slice(8); if (lessons.some(lesson => lesson.id === id)) startLesson(id); } };
+    const fromHash = () => { if (!window.location.hash) { setView("home"); setSelectedLessonId(null); } else if (window.location.hash === "#youth-voices") { setView("youth"); setSelectedLessonId(null); } else if (window.location.hash === "#lessons") { setView("teach"); setSelectedLessonId(null); } else if (window.location.hash === "#nature-today") { setView("nature"); setSelectedLessonId(null); } else if (window.location.hash === "#rights") { setView("rights"); setSelectedLessonId(null); } else if (window.location.hash === "#community-calendar") { setView("plan"); setSelectedLessonId(null); } else if (window.location.hash === "#action") { go("action"); } else if (window.location.hash.startsWith("#lesson/")) { const id = window.location.hash.slice(8); if (lessons.some(lesson => lesson.id === id)) startLesson(id); } };
     fromHash(); window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
   }, []);
@@ -1910,6 +1911,7 @@ export default function Home() {
     { key: "rights", label: "Rights & expression" },
     { key: "plan", label: "Year plan" },
     { key: "action", label: "Student action" },
+    { key: "youth", label: "Youth Voices" },
     { key: "outdoors", label: "Outdoor learning" },
     { key: "library", label: "Printables" },
   ];
@@ -1940,6 +1942,12 @@ export default function Home() {
         </header>
       )}
       <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{liveAnnouncement}</p>
+
+      {view === "youth" && <section className="section" aria-labelledby="youth-voices-title">
+        <div className="page-heading split"><div><p className="eyebrow dark"><span /> Student proposals</p><h1 id="youth-voices-title">Youth Voices</h1></div><p>Ideas students can shape before anyone makes a decision.</p></div>
+        <article className="issue-principle"><b>Spring Streetball: Build the tournament</b><span>A Leadership Crew proposal for a Grade 6–7 outdoor 3-on-3 lunchtime series, with a target of up to 30 teams. Dates, courts and supervision are unconfirmed; registration is not open.</span><a href="./lessons/streetball/">Open the visual proposal →</a></article>
+        <article className="issue-principle"><b>What Should Our Walls Say?</b><span>A January and February pitch for Leadership Crew: discover local Black stories, consider a Black Lives Matter poster campaign or a library display, and choose one action together. Ideas only; nothing is announced.</span><a href="./downloads/what-should-our-walls-say.pdf">Open the visual proposal (PDF) →</a></article>
+      </section>}
 
       {selectedLesson && lessonOverview ? (
         <section className={`lesson-overview tone-${selectedLesson.tone}`}>
