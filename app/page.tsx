@@ -101,6 +101,7 @@ type Runway = {
   href?: string;
   cta?: string;
   provocationId?: string;
+  optionalLessonHref?: string;
   priority: "Core" | "Featured" | "Choice" | "Plan";
 };
 
@@ -1446,7 +1447,7 @@ const runways: Runway[] = [
   { month: "NOV", event: "Disability awareness & access", start: "Nov. 23", create: "Nov. 24–Dec. 1", share: "Dec. 2–3", date: "Dec. 3", lesson: "barrier-detectives", priority: "Core" },
   { month: "DEC", event: "Human Rights Day: revisit & connect", start: "Dec. 7", create: "Revisit one comic", share: "Check one class action Dec. 10", date: "Dec. 10", lesson: "rights-in-our-room", startAt: 4, cta: "Open the revisit screen →", priority: "Choice" },
   { month: "JAN", event: "Safe responses to racism", start: "Week of Jan. 4", create: "Jan. 5–7", share: "Practise Jan. 8", date: "After routines restart", lesson: "responding-to-racism", priority: "Core" },
-  { month: "JAN", event: "Black excellence, histories & futures", start: "Jan. 11", create: "Begin Jan. 15", share: "Continue through February", date: "Jan. 15 + February—and throughout the year", href: "https://bcblackhistory.ca/learning-centre/", provocationId: "black-futures-bc", cta: "Open 35–55 min provocation →", priority: "Plan" },
+  { month: "JAN", event: "Black Excellence: Here and Around the World", start: "Choose a Surrey story", create: "Choose how to respond", share: "Optional student-led board or mural", date: "Black Excellence Day, Black History Month, or any time", optionalLessonHref: "./lessons/black-excellence/", priority: "Choice" },
   { month: "FEB", event: "When barriers overlap", start: "Feb. 1", create: "Feb. 2–10", share: "Feb. 11", date: "Advanced extension after rights + access", lesson: "barriers-overlap", priority: "Choice" },
   { month: "FEB", event: "Pink Shirt Day: bystander power & repair", start: "Feb. 15", create: "Build a safe response path", share: "Feb. 22–24", date: "Pink Shirt Day Feb. 24", lesson: "belonging-built", startAt: 4, provocationId: "pink-shirt-bystander-power", cta: "Open 30–45 min provocation →", priority: "Choice" },
   { month: "MAR", event: "Action Studio: planning launch", start: "Mar. 5", create: "Teach LEARN → COMPARE → CHOOSE", share: "Issue + plan ready Mar. 12", date: "Pause before BUILD until a spring issue is chosen", lesson: "concern-to-action", cta: "Teach planning Steps 1–3 →", priority: "Core" },
@@ -2253,7 +2254,8 @@ export default function Home() {
                     <div className="runway-phase"><small>BEGIN</small><b>{item.start}</b></div>
                     <div className="runway-phase"><small>CREATE</small><b>{item.create}</b></div>
                     <div className="runway-phase"><small>SHARE</small><b>{item.share}</b></div>
-                    {item.provocationId || item.lesson || item.href ? <div className="runway-actions">
+                    {item.optionalLessonHref || item.provocationId || item.lesson || item.href ? <div className="runway-actions">
+                      {item.optionalLessonHref && <a className="runway-source" href={item.optionalLessonHref}>Open optional Black Excellence lesson →</a>}
                       {item.provocationId && <button type="button" onClick={() => openProvocation(item.provocationId!)}>{item.cta ?? "Open provocation →"}</button>}
                       {item.lesson && <button type="button" className="secondary-runway-action" onClick={() => startLesson(item.lesson!, item.startAt ?? 0)}>{item.provocationId ? "Teach full lesson →" : item.cta ?? "Teach →"}</button>}
                       {item.href && <a className="runway-source" href={item.href} target="_blank" rel="noreferrer">Open source ↗</a>}

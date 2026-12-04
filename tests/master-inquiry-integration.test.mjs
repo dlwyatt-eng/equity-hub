@@ -49,7 +49,12 @@ test("all seven calendar provocations are complete and discoverable", () => {
     assert.ok(provocation.questions.length >= 3, `${provocation.id} needs accessible inquiry questions`);
     assert.ok(provocation.curriculum.length >= 3, `${provocation.id} needs curriculum connections`);
     assert.ok(provocation.source?.href.startsWith("https://"), `${provocation.id} needs a direct public source`);
-    assert.match(page, new RegExp(provocation.id));
+    if (provocation.id === "black-futures-bc") {
+      // The previous inquiry is still visible in the calendar inventory, but no longer leads the January row.
+      assert.match(panels, /masterPack\.calendarProvocations\.map/);
+      assert.doesNotMatch(page, /provocationId: "black-futures-bc"/);
+      assert.match(page, /optionalLessonHref: "\.\/lessons\/black-excellence\/"/);
+    } else assert.match(page, new RegExp(provocation.id));
   }
   for (const band of ["K–2", "3–5", "6–7"]) assert.match(panels, new RegExp(band));
 });
